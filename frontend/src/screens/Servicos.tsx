@@ -43,7 +43,6 @@ function getInitialTheme(): 'light' | 'dark' {
 export default function Servicos() {
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [activeBanner, setActiveBanner] = useState(0);
-  const [isAutoplay, setIsAutoplay] = useState(true);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const currentBanner = banners[activeBanner];
 
@@ -56,12 +55,11 @@ export default function Servicos() {
   }, [theme]);
 
   useEffect(() => {
-    if (!isAutoplay) return;
     const timer = window.setInterval(() => {
       setActiveBanner((current) => (current + 1) % banners.length);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [isAutoplay]);
+  }, []);
 
   const changeBanner = (direction: number) => {
     setActiveBanner((current) => (current + direction + banners.length) % banners.length);
